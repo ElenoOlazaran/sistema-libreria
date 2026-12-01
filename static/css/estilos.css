@@ -1,0 +1,232 @@
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+
+/* ENCABEZADO */
+header {
+    padding: 0;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+
+/* ENCABEZADO 
+
+header {
+    background-color: #263238;
+    color: white;
+    padding: 20px;
+}
+
+header h1 {
+    margin-bottom: 15px;
+}
+
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #ffca28;
+} */
+
+
+/* CONTENIDO PRINCIPAL */
+
+main {
+    padding: 30px;
+    min-height: 70vh;
+}
+
+
+/* PIE DE PÁGINA */
+
+footer {
+    background-color: #263238;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+
+/* SECCIÓN PRINCIPAL */
+.inicio-principal {
+    background-color: #f5f5f5;
+    padding: 80px 0;
+    min-height: 70vh;
+}
+
+.inicio-principal h1 {
+    font-size: 2.8rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.inicio-principal p {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+/* ESPACIO PARA IMAGEN */
+.imagen-inicio {
+    background-color: #263238;
+    color: white;
+    min-height: 300px;
+    border-radius: 12px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 30px;
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+
+
+/* SECCIÓN DE LIBROS */
+.seccion-libros {
+    padding: 60px 0;
+    background-color: #ffffff;
+}
+
+.seccion-libros h2 {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+/* TARJETAS */
+.tarjeta-libro {
+    border: none;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+    transition: transform 0.2s;
+}
+
+.tarjeta-libro:hover {
+    transform: translateY(-5px);
+}
+
+/* IMÁGENES */
+.imagen-libro {
+    height: 250px;
+    object-fit: cover;
+}
+
+.imagen-libro-sin-foto {
+    height: 250px;
+    background-color: #e9ecef;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #666;
+}
+
+/* PRECIO */
+.precio-libro {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #263238;
+}
+
+
+
+/* PÁGINA DEL CATÁLOGO */
+.seccion-catalogo {
+    padding: 60px 0;
+    min-height: 70vh;
+    background-color: #f5f5f5;
+}
+
+.seccion-catalogo h1 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+
+
+/* DETALLES DEL LIBRO */
+.detalle-libro {
+    padding: 60px 0;
+    min-height: 70vh;
+    background-color: #ffffff;
+}
+
+.imagen-detalle {
+    width: 100%;
+    max-height: 500px;
+    object-fit: contain;
+}
+
+.imagen-detalle-sin-foto {
+    min-height: 350px;
+    background-color: #e9ecef;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #666;
+    border-radius: 10px;
+}
+
+.texto-autor {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+.precio-detalle {
+    font-weight: bold;
+    margin-top: 25px;
+    margin-bottom: 20px;
+    color: #263238;
+}
+
+
+
+/* SECCIÓN DEL CARRITO */
+.seccion-carrito {
+    padding: 60px 0;
+    min-height: 70vh;
+    background-color: #f5f5f5;
+}
+
+.seccion-carrito h1 {
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+.seccion-carrito table {
+    background-color: white;
+}
+
+.seccion-carrito th,
+.seccion-carrito td {
+    vertical-align: middle;
+}

@@ -1,0 +1,168 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+    Catálogo | Librería
+{% endblock %}
+
+{% block contenido %}
+
+<section class="seccion-catalogo">
+    <div class="container">
+
+        <!-- ENCABEZADO -->
+        <div class="text-center mb-5">
+            <h1>Nuestro catálogo</h1>
+            <p>Explora todos los libros disponibles en nuestra librería.</p>
+        </div>
+
+
+        <!-- FILTROS DEL CATÁLOGO -->
+        <div class="card mb-4">
+            <div class="card-body">
+
+                <form method="GET" action="{% url 'catalogo' %}">
+
+                    <div class="row align-items-end">
+
+                        <!-- FILTRO POR GÉNERO -->
+                        <div class="col-md-5 mb-3">
+                            <label for="genero" class="form-label">
+                                Género
+                            </label>
+
+                            <select name="genero" id="genero" class="form-select">
+                                <option value="">Todos los géneros</option>
+
+                                {% for genero in generos %}
+                                    <option value="{{ genero.id_genero }}"
+                                        {% if genero_seleccionado == genero.id_genero|stringformat:"s" %}selected{% endif %}>
+                                        {{ genero.nombre }}
+                                    </option>
+                                {% endfor %}
+
+                            </select>
+                        </div>
+
+                        <!-- FILTRO POR DISPONIBILIDAD -->
+                        <div class="col-md-5 mb-3">
+                            <label for="disponibilidad" class="form-label">
+                                Disponibilidad
+                            </label>
+
+                            <select name="disponibilidad" id="disponibilidad"
+                                    class="form-select">
+
+                                <option value="">Todos los libros</option>
+
+                                <option value="disponible"
+                                    {% if disponibilidad_seleccionada == 'disponible' %}selected{% endif %}>
+                                    Disponibles
+                                </option>
+
+                                <option value="agotado"
+                                    {% if disponibilidad_seleccionada == 'agotado' %}selected{% endif %}>
+                                    Agotados
+                                </option>
+
+                            </select>
+                        </div>
+
+                        <!-- BOTONES -->
+                        <div class="col-md-2 mb-3">
+                            <button type="submit" class="btn btn-primary w-100">
+                                Filtrar
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <div>
+                        <a href="{% url 'catalogo' %}" class="btn btn-outline-secondary btn-sm">
+                            Limpiar filtros
+                        </a>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+
+        <!-- LISTADO DE LIBROS -->
+        <div class="row">
+
+            {% for libro in libros %}
+
+                <div class="col-md-6 col-lg-3 mb-4">
+
+                    <div class="card tarjeta-libro h-100">
+
+                        {% if libro.imagen %}
+                            <img src="{% static libro.imagen %}"
+                                 class="card-img-top imagen-libro"
+                                 alt="{{ libro.titulo }}">
+                        {% else %}
+                            <div class="imagen-libro-sin-foto">
+                                Sin imagen disponible
+                            </div>
+                        {% endif %}
+
+                        <div class="card-body">
+
+                            <h5 class="card-title">
+                                {{ libro.titulo }}
+                            </h5>
+
+                            <p class="card-text">
+                                Autor: {{ libro.autor }}
+                            </p>
+
+                            <p class="precio-libro">
+                                ${{ libro.precio }}
+                            </p>
+
+                            {% if libro.inventario.cantidad_disponible > 0 %}
+                                <span class="badge bg-success">
+                                    Disponible
+                                </span>
+                            {% else %}
+                                <span class="badge bg-danger">
+                                    Agotado
+                                </span>
+                            {% endif %}
+
+                            <a href="{% url 'detalle_libro' libro.id_libro %}"
+                                class="btn btn-primary w-100 mt-3">
+                                Ver detalles
+                            </a>
+
+                            <form method="POST" action="{% url 'agregar_carrito' libro.id_libro %}">
+
+                                {% csrf_token %}
+
+                                <button type="submit" class="btn btn-success">
+                                    Agregar al carrito
+                                </button>
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="col-12 text-center">
+                    <p>No hay libros registrados en el catálogo.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

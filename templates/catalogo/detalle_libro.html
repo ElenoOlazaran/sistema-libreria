@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+    {{ libro.titulo }} | Librería
+{% endblock %}
+
+{% block contenido %}
+
+<section class="detalle-libro">
+    <div class="container">
+
+        <div class="row">
+
+            <!-- IMAGEN DEL LIBRO -->
+            <div class="col-md-5 mb-4">
+
+                {% if libro.imagen %}
+                    <img src="{% static libro.imagen %}"
+                         class="img-fluid imagen-detalle"
+                         alt="{{ libro.titulo }}">
+                {% else %}
+                    <div class="imagen-detalle-sin-foto">
+                        Sin imagen disponible
+                    </div>
+                {% endif %}
+
+            </div>
+
+            <!-- INFORMACIÓN DEL LIBRO -->
+            <div class="col-md-7">
+
+                <h1>{{ libro.titulo }}</h1>
+
+                <p class="texto-autor">
+                    Autor: {{ libro.autor }}
+                </p>
+
+                <hr>
+
+                <p>
+                    <strong>Editorial:</strong>
+                    {{ libro.editorial|default:"No especificada" }}
+                </p>
+
+                <p>
+                    <strong>ISBN:</strong>
+                    {{ libro.isbn|default:"No especificado" }}
+                </p>
+
+                <p>
+                    <strong>Géneros:</strong>
+
+                    {% for relacion in libro.libros_generos.all %}
+                        {{ relacion.genero.nombre }}{% if not forloop.last %}, {% endif %}
+                    {% empty %}
+                        Sin género asignado
+                    {% endfor %}
+                </p>
+
+                <p>
+                    <strong>Descripción:</strong>
+                </p>
+
+                <p>{{ libro.descripcion|default:"Sin descripción disponible." }}</p>
+
+                <h3 class="precio-detalle">
+                    ${{ libro.precio }}
+                </h3>
+
+                <!-- DISPONIBILIDAD -->
+                {% if libro.inventario.cantidad_disponible > 0 %}
+
+                    <span class="badge bg-success">
+                        Disponible
+                    </span>
+
+                    <p class="mt-2">
+                        Unidades disponibles:
+                        {{ libro.inventario.cantidad_disponible }}
+                    </p>
+
+                {% else %}
+
+                    <span class="badge bg-danger">
+                        Agotado
+                    </span>
+
+                {% endif %}
+
+                <div class="mt-4">
+
+                    <a href="{% url 'catalogo' %}"
+                       class="btn btn-outline-secondary">
+                        Volver al catálogo
+                    </a>
+
+                    <form method="POST" action="{% url 'agregar_carrito' libro.id_libro %}" class="mb-3">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="btn btn-success">
+                            Agregar al carrito
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

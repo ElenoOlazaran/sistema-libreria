@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+    Mi carrito | Librería
+{% endblock %}
+
+{% block contenido %}
+
+<section class="seccion-carrito">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h1>Mi carrito</h1>
+            <p>Revisa los libros que has seleccionado.</p>
+        </div>
+        
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show"
+                    role="alert">
+
+                    {{ message }}
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert"
+                            aria-label="Cerrar">
+                    </button>
+
+                </div>
+            {% endfor %}
+        {% endif %}
+
+
+        {% if items %}
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered align-middle">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Libro</th>
+                            <th>Precio</th>
+                            <th>Cantidad</th>
+                            <th>Subtotal</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in items %}
+
+                            <tr>
+
+                                <td>
+                                    {{ item.libro.titulo }}
+                                </td>
+
+                                <td>
+                                    ${{ item.precio|floatformat:2 }}
+                                </td>
+
+                                <td>
+                                    <form method="POST" action="{% url 'actualizar_carrito' item.libro.id_libro %}" class="d-flex align-items-center gap-2">
+
+                                        {% csrf_token %}
+
+                                        <input
+                                            type="number"
+                                            name="cantidad"
+                                            value="{{ item.cantidad }}"
+                                            min="1"
+                                            class="form-control"
+                                            style="width: 80px;"
+                                        >
+
+                                        <button type="submit" class="btn btn-primary btn-sm">
+                                            Actualizar
+                                        </button>
+
+                                    </form>
+                                </td>
+
+                                <td>
+                                    ${{ item.subtotal|floatformat:2 }}
+                                </td>
+
+                                <td>
+                                    <form method="POST" action="{% url 'eliminar_carrito' item.libro.id_libro %}">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-danger">
+                                            Eliminar
+                                        </button>
+                                    </form>
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- TOTAL -->
+            <div class="text-end mt-4">
+
+                <h3>
+                    Total: ${{ total|floatformat:2 }}
+                </h3>
+
+                <a href="{% url 'catalogo' %}" class="btn btn-outline-secondary">
+                    Seguir comprando
+                </a>
+
+                <a href="{% url 'finalizar_compra' %}" class="btn btn-primary">
+                    Continuar compra
+                </a>
+
+            </div>
+
+        {% else %}
+
+            <div class="text-center py-5">
+
+                <h4>Tu carrito está vacío</h4>
+
+                <p>
+                    Todavía no has agregado libros a tu carrito.
+                </p>
+
+                <a href="{% url 'catalogo' %}" class="btn btn-primary">
+                    Explorar libros
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

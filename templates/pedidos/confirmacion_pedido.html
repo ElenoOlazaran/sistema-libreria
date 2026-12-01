@@ -1,0 +1,101 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Pedido confirmado | Librería{% endblock %}
+
+{% block contenido %}
+<div class="container py-5">
+
+    <div class="text-center mb-4">
+        <h1 class="text-success">¡Pedido generado correctamente!</h1>
+        <p class="lead">
+            Hemos registrado tu pedido. Guarda tu número de pedido
+            para futuras consultas.
+        </p>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <h4 class="mb-3">Información del pedido</h4>
+
+            <p>
+                <strong>Número de pedido:</strong>
+                {{ pedido.numero_pedido }}
+            </p>
+
+            <p>
+                <strong>Cliente:</strong>
+                {{ pedido.cliente.nombre }}
+                {{ pedido.cliente.apellido }}
+            </p>
+
+            <p>
+                <strong>Correo:</strong>
+                {{ pedido.cliente.correo }}
+            </p>
+
+            <p>
+                <strong>Fecha del pedido:</strong>
+                {{ pedido.fecha_pedido|date:"d/m/Y H:i" }}
+            </p>
+
+            <p>
+                <strong>Fecha límite de recogida:</strong>
+                {{ pedido.fecha_limite_recogida|date:"d/m/Y H:i" }}
+            </p>
+
+            <hr>
+
+            <h4 class="mb-3">Libros solicitados</h4>
+
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Libro</th>
+                            <th>Cantidad</th>
+                            <th>Precio unitario</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for detalle in pedido.detalles.all %}
+                        <tr>
+                            <td>{{ detalle.libro.titulo }}</td>
+                            <td>{{ detalle.cantidad }}</td>
+                            <td>${{ detalle.precio_unitario }}</td>
+                            <td>${{ detalle.subtotal }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <h4 class="text-end">
+                Total: ${{ pedido.total }}
+            </h4>
+
+            <hr>
+
+            <h5>Instrucciones de recogida</h5>
+
+            <ul>
+                <li>Debes recoger tu pedido en el establecimiento.</li>
+                <li>El pago se realizará al momento de recogerlo.</li>
+                <li>Tienes un plazo máximo de 5 días para recogerlo.</li>
+                <li>Presenta tu número de pedido al recogerlo.</li>
+            </ul>
+
+            <div class="text-center mt-4">
+                <a href="{% url 'catalogo' %}" class="btn btn-primary">
+                    Seguir comprando
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

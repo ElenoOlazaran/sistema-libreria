@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+    Finalizar compra | Librería
+{% endblock %}
+
+{% block contenido %}
+
+<section class="seccion-carrito">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h1>Finalizar compra</h1>
+            <p>Ingresa tus datos para generar tu pedido.</p>
+        </div>
+
+        <div class="row justify-content-center">
+
+            <div class="col-md-7">
+
+                <div class="card shadow-sm p-4">
+
+                    <h4 class="mb-4">Datos del comprador</h4>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        {{ formulario.as_p }}
+
+                        <button type="submit" class="btn btn-success w-100 mt-3">
+                            Confirmar pedido
+                        </button>
+                    </form>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-5 mt-4 mt-md-0">
+
+                <div class="card shadow-sm p-4">
+
+                    <h4 class="mb-3">Resumen de compra</h4>
+
+                    {% for item in items %}
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>
+                                {{ item.libro.titulo }} x {{ item.cantidad }}
+                            </span>
+
+                            <span>
+                                ${{ item.subtotal|floatformat:2 }}
+                            </span>
+                        </div>
+                    {% endfor %}
+
+                    <hr>
+
+                    <h5 class="text-end">
+                        Total: ${{ total|floatformat:2 }}
+                    </h5>
+
+                    <hr>
+
+                    <p>
+                        <strong>Entrega:</strong> Recoger en el establecimiento.
+                    </p>
+
+                    <p>
+                        <strong>Pago:</strong> Al recoger el pedido.
+                    </p>
+
+                    <p>
+                        <strong>Plazo de recogida:</strong> 5 días.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
