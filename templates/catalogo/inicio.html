@@ -21,7 +21,7 @@
                     y encuentra tus próximos libros favoritos.
                 </p>
 
-                <a href="{% url 'catalogo' %}" class="btn btn-primary btn-lg">
+                <a href="{% url 'catalogo:catalogo' %}" class="btn btn-primary btn-lg">
                     Explorar libros
                 </a>
             </div>
@@ -89,7 +89,7 @@
                                 </span>
                             {% endif %}
 
-                            <a href="{% url 'detalle_libro' libro.id_libro %}"
+                            <a href="{% url 'catalogo:detalle_libro' libro.id_libro %}"
                                 class="btn btn-primary w-100 mt-3">
                                 Ver detalles
                             </a>

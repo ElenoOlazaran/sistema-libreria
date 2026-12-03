@@ -1,0 +1,118 @@
+
+{% extends 'base.html' %}
+
+{% block titulo %}Crear cuenta | Librería{% endblock %}
+
+{% block contenido %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+
+                    <h2 class="text-center mb-4">
+                        Crear cuenta
+                    </h2>
+
+                    <p class="text-center text-muted mb-4">
+                        Regístrate para tener tu propia cuenta en nuestra librería.
+                    </p>
+
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label for="{{ form.nombre.id_for_label }}" class="form-label">
+                                Nombre
+                            </label>
+                            {{ form.nombre }}
+                            {% for error in form.nombre.errors %}
+                                <div class="text-danger small">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="{{ form.apellido.id_for_label }}" class="form-label">
+                                Apellidos
+                            </label>
+                            {{ form.apellido }}
+                            {% for error in form.apellido.errors %}
+                                <div class="text-danger small">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="{{ form.correo.id_for_label }}" class="form-label">
+                                Correo electrónico
+                            </label>
+                            {{ form.correo }}
+                            {% for error in form.correo.errors %}
+                                <div class="text-danger small">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="{{ form.telefono.id_for_label }}" class="form-label">
+                                Teléfono
+                            </label>
+                            {{ form.telefono }}
+                            {% for error in form.telefono.errors %}
+                                <div class="text-danger small">{{ error }}</div>
+                            {% endfor %}
+                            <div class="form-text">
+                                Ingresa exactamente 10 dígitos.
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="{{ form.contrasena.id_for_label }}" class="form-label">
+                                Contraseña
+                            </label>
+                            {{ form.contrasena }}
+                            {% for error in form.contrasena.errors %}
+                                <div class="text-danger small">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="{{ form.confirmar_contrasena.id_for_label }}" class="form-label">
+                                Confirmar contraseña
+                            </label>
+                            {{ form.confirmar_contrasena }}
+                            {% for error in form.confirmar_contrasena.errors %}
+                                <div class="text-danger small">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <button type="submit" class="btn btn-dark w-100">
+                            Crear cuenta
+                        </button>
+
+                    </form>
+
+                    <div class="text-center mt-3">
+                        <a href="{% url 'catalogo:catalogo' %}" class="text-decoration-none">
+                            Volver al catálogo
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

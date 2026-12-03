@@ -37,7 +37,7 @@ def agregar_carrito(request, id_libro):
             'Verifica las existencias disponibles.'
         )
 
-    return redirect('catalogo')
+    return redirect('catalogo:catalogo')
 
 
 def ver_carrito(request):
@@ -261,7 +261,7 @@ def confirmacion_pedido(request):
             request,
             'No hay un pedido reciente para mostrar.'
         )
-        return redirect('catalogo')
+        return redirect('catalogo:catalogo')
 
     pedido = get_object_or_404(
         Pedido.objects.select_related(

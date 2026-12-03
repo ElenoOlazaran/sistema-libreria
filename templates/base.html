@@ -24,7 +24,7 @@
             <div class="container">
 
                 <!-- LOGOTIPO -->
-                <a class="navbar-brand" href="{% url 'inicio' %}">
+                <a class="navbar-brand" href="{% url 'catalogo:inicio' %}">
                     Librería
                 </a>
 
@@ -43,13 +43,13 @@
                     <ul class="navbar-nav ms-auto">
 
                         <li class="nav-item">
-                            <a class="nav-link" href="{% url 'inicio' %}">
+                            <a class="nav-link" href="{% url 'catalogo:inicio' %}">
                                 Inicio
                             </a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="{% url 'catalogo' %}">
+                            <a class="nav-link" href="{% url 'catalogo:catalogo' %}">
                                 Libros
                             </a>
                         </li>
@@ -60,11 +60,40 @@
                             </a>
                         </li>
 
+
+                    {% if user.is_authenticated %}
+
                         <li class="nav-item">
-                            <a class="nav-link" href="#">
+                            <span class="nav-link">
+                                Hola, {{ user.cliente.nombre }}
+                            </span>
+                        </li>
+
+                        <li class="nav-item">
+                            <form method="POST" action="{% url 'cuentas:cerrar_sesion' %}">
+                                {% csrf_token %}
+                                <button type="submit" class="nav-link btn btn-link">
+                                    Cerrar sesión
+                                </button>
+                            </form>
+                        </li>
+
+                    {% else %}
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'cuentas:iniciar_sesion' %}">
                                 Iniciar sesión
                             </a>
                         </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'cuentas:registro' %}">
+                                Crear cuenta
+                            </a>
+                        </li>
+
+                    {% endif %}
+
 
                         <li class="nav-item">
                             <a class="nav-link" href="{% url 'consultar_pedido' %}">
